@@ -1,3 +1,6 @@
-# CH340 with LoRa Module
+# PCB Projects
 
-Thiết kế mạch chuyển đổi USB sang UART sử dụng IC CH340 tích hợp module LoRa (Altium Designer & KiCad).
+Repository lưu trữ các dự án thiết kế PCB (Altium Designer & KiCad).
+
+## Danh sách dự án
+- [CH340_module](./CH340_module/): Mạch chuyển đổi USB sang UART sử dụng IC CH340 tích hợp module LoRa.

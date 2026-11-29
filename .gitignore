@@ -1,10 +1,10 @@
-# Altium Designer
-History/
-__Previews/
+# Altium Designer auto-backups and previews
+**/History/
+**/__Previews/
 *.SchDocPreview
 *.PcbDocPreview
 
 # KiCad / Temp files
 *.lck
 *.bak
-.history/
+**/.history/
