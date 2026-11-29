@@ -1,0 +1,560 @@
+<html>
+<head>
+<META http-equiv="Content-Type" content="text/html">
+<style type="text/css">
+		h1, h2, h3, h4, h5, h6 {
+			font-family : segoe ui;
+			color : black;
+			background-color : #EDE7D9;
+			padding: 0.3em;
+		}
+
+		h1 {
+			font-size: 1.2em;
+		}		
+
+		h2 {
+			font-size: 1.2em;
+		}
+
+		body {
+			font-family : segoe ui;
+		}
+
+		td, th {
+			padding: 0.5em;
+			text-align : left;
+			width: 10em;
+		}
+		th {
+			background-color : #EEEEEE;
+
+		}
+		th.column1, td.column1 {
+			text-align: left;
+			width : auto;
+		}
+		table {
+			width : 100%;
+			font-size: 0.9em;
+		}
+
+		.DRC_summary_header {
+			padding-bottom : 0.1em;
+			border : 0px solid black;
+			width: 100%;
+			align: left;
+		}
+
+		.DRC_summary_header_col1,
+		.DRC_summary_header_col2, 
+		.DRC_summary_header_col3 {
+			color : black;
+			font-size:100%;
+			padding : 0em;
+			padding-top : 0.2em;
+			padding-bottom 0.2em;
+			border : 0px solid black;
+			vertical-align: top;
+			text-align: left;
+		}
+
+		.DRC_summary_header_col1 {
+			font-weight: bold;
+			width: 9em;
+		}
+
+		.DRC_summary_header_col2 {
+			width: 0.1em;
+		
+		}
+
+		.DRC_summary_header_col3 {
+			width : auto;
+		}
+
+		.header_holder {
+		    Width = 100%;
+		    border = 0px solid green;
+		    padding = 0;
+		}
+
+
+		.front_matter, .front_matter_column1, .front_matter_column2, .front_matter_column3
+		{
+			left : 0;
+			top : 0;
+			padding: 0em;
+			padding-top : 0.1em;
+			border : 0px solid black;
+			width : 100%;
+			vertical-align: top;
+			text-align: left;
+		}
+
+		.front_matter_column1 {
+			width : 8em;
+			font-weight: bold;
+		}
+
+		.front_matter_column2 {
+			width: 0.1em;
+		}
+
+		.front_matter_column3 {
+			width : auto;
+		}
+
+		.total_column1, .total_column {
+			font-weight : bold;
+		}
+		.total_column1 {
+			text-align : left;
+		}
+		.warning, .error {
+			color : red;
+			font-weight : bold;
+		}
+		tr.onmouseout_odd {
+			background-color : #white;
+		}
+		tr.onmouseout_even { 
+			background-color : #FAFAFA;
+		}
+		tr.onmouseover_odd, tr.onmouseover_even { 
+			background-color : #EEEEEE;
+		} 
+		a:link, a:visited, .q a:link,.q a:active,.q {
+			color: #21489e; 
+		}
+		a:link.callback, a:visited.callback { 
+			color: #21489e;
+		}
+		a:link.customize, a:visited.customize {
+			color: #C0C0C0;
+			position: absolute; 
+			right: 10px;
+		}	
+		p.contents_level1 {
+			font-weight : bold;
+			font-size : 110%;
+			margin : 0.5em;
+		}
+		p.contents_level2 {
+			position : relative;
+			left : 20px;
+			margin : 0.5em;
+		}
+	</style><script type="text/javascript">
+		function coordToMils(coord) {
+			var number = coord / 10000;
+			
+			if (number != number.toFixed(3))
+				number = number.toFixed(3);
+
+			return number + 'mil'
+		}
+
+		function coordToMM(coord) {
+			var number = 0.0254 * coord / 10000;
+			
+			if (number != number.toFixed(4))
+				number = number.toFixed(4);
+			
+			return number + 'mm'
+		}
+	
+		function convertCoord(coordNode, units) {
+			for (var i = 0; i < coordNode.childNodes.length; i++) {
+				coordNode.removeChild(coordNode.childNodes[i]);
+			}
+
+			var coord = coordNode.getAttribute('value');
+			if (coord != null) {
+				if (units == 'mm') {
+					textNode = document.createTextNode(coordToMM(coord));
+					coordNode.appendChild(textNode);
+				} else if (units == 'mil') {
+					textNode = document.createTextNode(coordToMils(coord));		
+					coordNode.appendChild(textNode);	
+				}
+			}
+		}
+	
+		function convertUnits(unitNode, units) {
+			for (var i = 0; i < unitNode.childNodes.length; i++) {
+				unitNode.removeChild(unitNode.childNodes[i]);		
+			}
+		
+			textNode = document.createTextNode(units); 
+			unitNode.appendChild(textNode);
+		}
+	
+		function changeUnits(radio_input, units) {
+			if (radio_input.checked) {
+			
+				var elements = document.getElementsByName('coordinate');
+				if (elements) {
+					for (var i = 0; i < elements.length; i++) {
+						convertCoord(elements[i], units);
+					}
+				}
+	
+				var elements = document.getElementsByName('units');
+				if (elements) {
+					for (var i = 0; i < elements.length; i++) {
+						convertUnits(elements[i], units);
+					}
+				}
+			}
+		}
+	</script><title>Design Rule Verification Report</title>
+</head>
+<body onload=""><img ALT="Altium" src="
+			file://C:\Users\Public\Documents\Altium\AD24\Templates\AD_logo.png
+		"><h1>Design Rule Verification Report</h1>
+<table class="header_holder">
+<td class="column1">
+<table class="front_matter">
+<tr class="front_matter">
+<td class="front_matter_column1">Date:</td>
+<td class="front_matter_column2"></td>
+<td class="front_matter_column3">9/16/2026</td>
+</tr>
+<tr class="front_matter">
+<td class="front_matter_column1">Time:</td>
+<td class="front_matter_column2"></td>
+<td class="front_matter_column3">8:33:23 PM</td>
+</tr>
+<tr class="front_matter">
+<td class="front_matter_column1">Elapsed Time:</td>
+<td class="front_matter_column2"></td>
+<td class="front_matter_column3">00:00:02</td>
+</tr>
+<tr class="front_matter">
+<td class="front_matter_column1">Filename:</td>
+<td class="front_matter_column2"></td>
+<td class="front_matter_column3"><a href="file:///D:\altium\project\CH340_with_Lora_module\CH340 with Lora module.PcbDoc" class="file"><acronym title="D:\altium\project\CH340_with_Lora_module\CH340 with Lora module.PcbDoc">D:\altium\project\CH340_with_Lora_module\CH340 with Lora module.PcbDoc</acronym></a></td>
+</tr>
+</table>
+</td>
+<td class="column2">
+<table class="DRC_summary_header">
+<tr>
+<td class="DRC_summary_header_col1">Warnings:</td>
+<td class="DRC_summary_header_col2"></td>
+<td class="DRC_summary_header_col3">0</td></tr>
+<tr>
+<td class="DRC_summary_header_col1">Rule Violations:</td>
+<td class="DRC_summary_header_col2"></td>
+<td class="DRC_summary_header_col3" style="color : red">68</td></tr>
+</table>
+</td>
+</table><a name="IDWN2DS1NSIG1RCI1UFJIR4YEFEPV0KTMLFBCBLAOLRZEOPAPYFNPI"><h2>Summary</h2></a><table>
+<tr>
+<th class="column1">Warnings</th>
+<th class="column2">Count</th>
+</tr>
+<tr>
+<td style="font-weight : bold; text-align : right" class="column1">Total</td>
+<td style="font-weight : bold" class="column2">0</td>
+</tr>
+</table><br><table>
+<tr>
+<th class="column1">Rule Violations</th>
+<th class="column2">Count</th>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDGEFHUTXS3JV4NNQQDDDUQVO2ICTIKYDWNJ3ICAKO2P1Z2V5LNU1F">Clearance Constraint (Gap=0.3mm) (All),(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDM3ZT5SKA5G42M41TVTLKFLNQHO4W1GUUCN4W1UMBJ4VPGXNISFGE">Short-Circuit Constraint (Allowed=No) (All),(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDEKDHALXZOUQGI5RFLV41OU211FDO2DKOQTK0FIJU3JNL2SXNHGAD">Un-Routed Net Constraint ( (All) )</a></td>
+<td class="column2">1</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDH2ZOMON41RCSG5GW3DI4X3V2LF1G23UZZIP3VAIUAHGSH1HN323N">Modified Polygon (Allow modified: No), (Allow shelved: No)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDPWIAAGVW5XJYBHE0BCWKQ33P4JQAL25R0FJR0EBHREW1IHGMTGJP">Width Constraint (Min=0.2mm) (Max=0.5mm) (Preferred=0.2mm) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDHCQ1WJPYX4WUDE0G24LXOZWFFMO0L2XYVXNFINN2ECKHSHLYKJAM">Width Constraint (Min=0.4mm) (Max=1.7mm) (Preferred=0.4mm) (InNet('5V'))</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDI1UPHIAGILHWCN2A2WKHKDFZRBIIDTIPAALH0ZHJNVYLY1OV3SBN">Width Constraint (Min=0.4mm) (Max=1.6mm) (Preferred=0.4mm) (InNet('3V3'))</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDAXUZW1UD03LMD5HRVQMIKTMXKGXLQSOSEJGFURNMN253SQLOFPOO">Width Constraint (Min=0.4mm) (Max=1.6mm) (Preferred=0.4mm) (InNet('GND'))</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDLGVRWCFL300FJNU4VN13FKY4QDGJVS1F2Y03E3B2KWUJXBFZWZWO">Power Plane Connect Rule(Relief Connect )(Expansion=0.508mm) (Conductor Width=0.254mm) (Air Gap=0.254mm) (Entries=4) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDCKKQI3ROY2XLFGLAZF4ZC5TXUC3N2H4KN2UQARO0O3TWPPJTN44E">Hole Size Constraint (Min=0.025mm) (Max=2.54mm) (All)</a></td>
+<td class="column2">2</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDMNO4SFPEOO3YONPBBPLALKRXRIGAG5T0WQSYC3FTHPTCII1CYCNO">Hole To Hole Clearance (Gap=0.254mm) (All),(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDIYQGBKZNMGBNKJTZVIA1RTTHIDUGVW52KN5EXAPSQXGEWHEPQ1TD">Minimum Solder Mask Sliver (Gap=0.254mm) (All),(All)</a></td>
+<td class="column2">8</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDQRISO402RSPMO50X0XYD2ZFIWDIGFJ43XZ34CAJW2YPQLOFAMUOH">Silk To Solder Mask (Clearance=0.254mm) (IsPad),(All)</a></td>
+<td class="column2">53</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDEXEXZQT52U45BE3PBWWSYB5F3OHJOYCDHWKKTFOQXIDWMG4GVULM">Silk to Silk (Clearance=0.254mm) (All),(All)</a></td>
+<td class="column2">4</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#ID0JLTA5XB2WCWPGNKJQT4XD1SHFRADPA0NK1VGFOKOBIDXXVCY4V">Net Antennae (Tolerance=0mm) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDGFOUF3UEU4I0KFSWJJ2LF4WOSBWGYV2TH1WK2QOFYL1RWRMZVBZC">Height Constraint (Min=0mm) (Max=25.4mm) (Prefered=12.7mm) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr>
+<td style="font-weight : bold; text-align : right" class="column1">Total</td>
+<td style="font-weight : bold" class="column2">68</td>
+</tr>
+</table><br><a name="IDEKDHALXZOUQGI5RFLV41OU211FDO2DKOQTK0FIJU3JNL2SXNHGAD"><table>
+<tr>
+<th style="text-align : left" colspan="1" class="rule">Un-Routed Net Constraint ( (All) )</th>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\altium\project\CH340_with_Lora_module\CH340 with Lora module.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6259.842mil|Location2.X=7440.945mil|Location1.Y=3944.882mil|Location2.Y=5519.685mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\altium\project\CH340_with_Lora_module\CH340 with Lora module.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6259.842mil|Location2.X=7440.945mil|Location1.Y=3944.882mil|Location2.Y=5519.685mil|Absolute=True">Un-Routed Net Constraint: Polygon  (NONET_L02_P000) on Bottom Layer Dead Copper - Net Not Assigned.</acronym></a><br></td>
+</tr>
+</table></a><hr color="#EEEEEE"><a href="#top" style="font-size: 0.9em">Back to top</a><br><br><a name="IDCKKQI3ROY2XLFGLAZF4ZC5TXUC3N2H4KN2UQARO0O3TWPPJTN44E"><table>
+<tr>
+<th style="text-align : left" colspan="1" class="rule">Hole Size Constraint (Min=0.025mm) (Max=2.54mm) (All)</th>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\altium\project\CH340_with_Lora_module\CH340 with Lora module.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6570.241mil|Location2.X=6673.853mil|Location1.Y=3987.564mil|Location2.Y=4091.176mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\altium\project\CH340_with_Lora_module\CH340 with Lora module.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6570.241mil|Location2.X=6673.853mil|Location1.Y=3987.564mil|Location2.Y=4091.176mil|Absolute=True">Hole Size Constraint: (2.6mm &gt; 2.54mm) Pad P1-S1(168.2mm,102.6mm) on Multi-Layer Actual Slot Hole Width = 2.6mm</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\altium\project\CH340_with_Lora_module\CH340 with Lora module.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=7019.06mil|Location2.X=7122.672mil|Location1.Y=3987.564mil|Location2.Y=4091.176mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\altium\project\CH340_with_Lora_module\CH340 with Lora module.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=7019.06mil|Location2.X=7122.672mil|Location1.Y=3987.564mil|Location2.Y=4091.176mil|Absolute=True">Hole Size Constraint: (2.6mm &gt; 2.54mm) Pad P1-S2(179.6mm,102.6mm) on Multi-Layer Actual Slot Hole Width = 2.6mm</acronym></a><br></td>
+</tr>
+</table></a><hr color="#EEEEEE"><a href="#top" style="font-size: 0.9em">Back to top</a><br><br><a name="IDIYQGBKZNMGBNKJTZVIA1RTTHIDUGVW52KN5EXAPSQXGEWHEPQ1TD"><table>
+<tr>
+<th style="text-align : left" colspan="1" class="rule">Minimum Solder Mask Sliver (Gap=0.254mm) (All),(All)</th>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\altium\project\CH340_with_Lora_module\CH340 with Lora module.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6880.289mil|Location2.X=6891.539mil|Location1.Y=4735.503mil|Location2.Y=4746.753mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\altium\project\CH340_with_Lora_module\CH340 with Lora module.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6880.289mil|Location2.X=6891.539mil|Location1.Y=4735.503mil|Location2.Y=4746.753mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.175mm &lt; 0.254mm) Between Pad C1-1(176mm,119.725mm) on Top Layer And Via (174.095mm,120.591mm) from Top Layer to Bottom Layer [Top Solder] Mask Sliver [0.175mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\altium\project\CH340_with_Lora_module\CH340 with Lora module.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=7232.867mil|Location2.X=7244.117mil|Location1.Y=4659.729mil|Location2.Y=4670.979mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\altium\project\CH340_with_Lora_module\CH340 with Lora module.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=7232.867mil|Location2.X=7244.117mil|Location1.Y=4659.729mil|Location2.Y=4670.979mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.211mm &lt; 0.254mm) Between Pad D1-A(183.35mm,118.461mm) on Top Layer And Via (184.7mm,118.5mm) from Top Layer to Bottom Layer [Top Solder] Mask Sliver [0.211mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\altium\project\CH340_with_Lora_module\CH340 with Lora module.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6422.13mil|Location2.X=6433.38mil|Location1.Y=4985.882mil|Location2.Y=4999.36mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\altium\project\CH340_with_Lora_module\CH340 with Lora module.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6422.13mil|Location2.X=6433.38mil|Location1.Y=4985.882mil|Location2.Y=4999.36mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.104mm &lt; 0.254mm) Between Pad SW2-3(162.4mm,126.54mm) on Multi-Layer And Via (164.01mm,127.1mm) from Top Layer to Bottom Layer [Top Solder] Mask Sliver [0.104mm] / [Bottom Solder] Mask Sliver [0.104mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\altium\project\CH340_with_Lora_module\CH340 with Lora module.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6731.973mil|Location2.X=6743.223mil|Location1.Y=4679.021mil|Location2.Y=4690.271mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\altium\project\CH340_with_Lora_module\CH340 with Lora module.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6731.973mil|Location2.X=6743.223mil|Location1.Y=4679.021mil|Location2.Y=4690.271mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.097mm &lt; 0.254mm) Between Pad U1-1(171.6mm,118.53mm) on Top Layer And Via (171.135mm,119.775mm) from Top Layer to Bottom Layer [Top Solder] Mask Sliver [0.097mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\altium\project\CH340_with_Lora_module\CH340 with Lora module.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6566.556mil|Location2.X=6577.806mil|Location1.Y=4795.722mil|Location2.Y=4808.273mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\altium\project\CH340_with_Lora_module\CH340 with Lora module.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6566.556mil|Location2.X=6577.806mil|Location1.Y=4795.722mil|Location2.Y=4808.273mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.238mm &lt; 0.254mm) Between Pad U1-13(166.1mm,122.34mm) on Top Layer And Via (167.668mm,121.514mm) from Top Layer to Bottom Layer [Top Solder] Mask Sliver [0.238mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\altium\project\CH340_with_Lora_module\CH340 with Lora module.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6565.239mil|Location2.X=6576.489mil|Location1.Y=4771.939mil|Location2.Y=4783.189mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\altium\project\CH340_with_Lora_module\CH340 with Lora module.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6565.239mil|Location2.X=6576.489mil|Location1.Y=4771.939mil|Location2.Y=4783.189mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.097mm &lt; 0.254mm) Between Pad U1-14(166.1mm,121.07mm) on Top Layer And Via (167.668mm,121.514mm) from Top Layer to Bottom Layer [Top Solder] Mask Sliver [0.097mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\altium\project\CH340_with_Lora_module\CH340 with Lora module.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6731.973mil|Location2.X=6743.223mil|Location1.Y=4741.816mil|Location2.Y=4753.066mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\altium\project\CH340_with_Lora_module\CH340 with Lora module.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6731.973mil|Location2.X=6743.223mil|Location1.Y=4741.816mil|Location2.Y=4753.066mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.147mm &lt; 0.254mm) Between Pad U1-3(171.6mm,121.07mm) on Top Layer And Via (171.135mm,119.775mm) from Top Layer to Bottom Layer [Top Solder] Mask Sliver [0.147mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\altium\project\CH340_with_Lora_module\CH340 with Lora module.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6720.992mil|Location2.X=6732.242mil|Location1.Y=5326.577mil|Location2.Y=5337.827mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\altium\project\CH340_with_Lora_module\CH340 with Lora module.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6720.992mil|Location2.X=6732.242mil|Location1.Y=5326.577mil|Location2.Y=5337.827mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.097mm &lt; 0.254mm) Between Via (170.31mm,134.874mm) from Top Layer to Bottom Layer And Via (171.402mm,136.002mm) from Top Layer to Bottom Layer [Top Solder] Mask Sliver [0.097mm] / [Bottom Solder] Mask Sliver [0.097mm]</acronym></a><br></td>
+</tr>
+</table></a><hr color="#EEEEEE"><a href="#top" style="font-size: 0.9em">Back to top</a><br><br><a name="IDQRISO402RSPMO50X0XYD2ZFIWDIGFJ43XZ34CAJW2YPQLOFAMUOH"><table>
+<tr>
+<th style="text-align : left" colspan="1" class="rule">Silk To Solder Mask (Clearance=0.254mm) (IsPad),(All)</th>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\altium\project\CH340_with_Lora_module\CH340 with Lora module.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=7042.603mil|Location2.X=7053.853mil|Location1.Y=4545.556mil|Location2.Y=4556.806mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\altium\project\CH340_with_Lora_module\CH340 with Lora module.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=7042.603mil|Location2.X=7053.853mil|Location1.Y=4545.556mil|Location2.Y=4556.806mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.25mm &lt; 0.254mm) Between Arc (178.7mm,115.6mm) on Top Overlay And Pad D2-C(179.45mm,115.6mm) on Top Layer [Top Overlay] to [Top Solder] clearance [0.25mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\altium\project\CH340_with_Lora_module\CH340 with Lora module.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=7042.603mil|Location2.X=7053.853mil|Location1.Y=4658.184mil|Location2.Y=4669.434mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\altium\project\CH340_with_Lora_module\CH340 with Lora module.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=7042.603mil|Location2.X=7053.853mil|Location1.Y=4658.184mil|Location2.Y=4669.434mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.25mm &lt; 0.254mm) Between Arc (178.7mm,118.461mm) on Top Overlay And Pad D1-C(179.45mm,118.461mm) on Top Layer [Top Overlay] to [Top Solder] clearance [0.25mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\altium\project\CH340_with_Lora_module\CH340 with Lora module.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=7168.666mil|Location2.X=7179.916mil|Location1.Y=4356.754mil|Location2.Y=4368.004mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\altium\project\CH340_with_Lora_module\CH340 with Lora module.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=7168.666mil|Location2.X=7179.916mil|Location1.Y=4356.754mil|Location2.Y=4368.004mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.228mm &lt; 0.254mm) Between Pad -1(181.607mm,110.185mm) on Multi-Layer And Text "C3" (183.712mm,110.93mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.228mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\altium\project\CH340_with_Lora_module\CH340 with Lora module.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=7318.912mil|Location2.X=7330.162mil|Location1.Y=4413.666mil|Location2.Y=4424.916mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\altium\project\CH340_with_Lora_module\CH340 with Lora module.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=7318.912mil|Location2.X=7330.162mil|Location1.Y=4413.666mil|Location2.Y=4424.916mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.087mm &lt; 0.254mm) Between Pad C3-1(185.45mm,112.7mm) on Top Layer And Track (186.15mm,112.25mm)(186.45mm,112.25mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.087mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\altium\project\CH340_with_Lora_module\CH340 with Lora module.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=7318.912mil|Location2.X=7330.162mil|Location1.Y=4449.099mil|Location2.Y=4460.349mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\altium\project\CH340_with_Lora_module\CH340 with Lora module.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=7318.912mil|Location2.X=7330.162mil|Location1.Y=4449.099mil|Location2.Y=4460.349mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.087mm &lt; 0.254mm) Between Pad C3-1(185.45mm,112.7mm) on Top Layer And Track (186.15mm,113.15mm)(186.45mm,113.15mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.087mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\altium\project\CH340_with_Lora_module\CH340 with Lora module.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=7339.129mil|Location2.X=7350.379mil|Location1.Y=4413.666mil|Location2.Y=4424.916mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\altium\project\CH340_with_Lora_module\CH340 with Lora module.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=7339.129mil|Location2.X=7350.379mil|Location1.Y=4413.666mil|Location2.Y=4424.916mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.087mm &lt; 0.254mm) Between Pad C3-2(187.15mm,112.7mm) on Top Layer And Track (186.15mm,112.25mm)(186.45mm,112.25mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.087mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\altium\project\CH340_with_Lora_module\CH340 with Lora module.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=7339.129mil|Location2.X=7350.379mil|Location1.Y=4449.099mil|Location2.Y=4460.349mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\altium\project\CH340_with_Lora_module\CH340 with Lora module.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=7339.129mil|Location2.X=7350.379mil|Location1.Y=4449.099mil|Location2.Y=4460.349mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.087mm &lt; 0.254mm) Between Pad C3-2(187.15mm,112.7mm) on Top Layer And Track (186.15mm,113.15mm)(186.45mm,113.15mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.087mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\altium\project\CH340_with_Lora_module\CH340 with Lora module.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=7075.084mil|Location2.X=7086.334mil|Location1.Y=4813.007mil|Location2.Y=4824.257mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\altium\project\CH340_with_Lora_module\CH340 with Lora module.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=7075.084mil|Location2.X=7086.334mil|Location1.Y=4813.007mil|Location2.Y=4824.257mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.087mm &lt; 0.254mm) Between Pad C5-1(180.3mm,121.8mm) on Top Layer And Track (179.85mm,122.5mm)(179.85mm,122.8mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.087mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\altium\project\CH340_with_Lora_module\CH340 with Lora module.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=7110.517mil|Location2.X=7121.767mil|Location1.Y=4813.007mil|Location2.Y=4824.257mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\altium\project\CH340_with_Lora_module\CH340 with Lora module.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=7110.517mil|Location2.X=7121.767mil|Location1.Y=4813.007mil|Location2.Y=4824.257mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.087mm &lt; 0.254mm) Between Pad C5-1(180.3mm,121.8mm) on Top Layer And Track (180.75mm,122.5mm)(180.75mm,122.8mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.087mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\altium\project\CH340_with_Lora_module\CH340 with Lora module.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=7075.084mil|Location2.X=7086.334mil|Location1.Y=4833.224mil|Location2.Y=4844.474mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\altium\project\CH340_with_Lora_module\CH340 with Lora module.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=7075.084mil|Location2.X=7086.334mil|Location1.Y=4833.224mil|Location2.Y=4844.474mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.087mm &lt; 0.254mm) Between Pad C5-2(180.3mm,123.5mm) on Top Layer And Track (179.85mm,122.5mm)(179.85mm,122.8mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.087mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\altium\project\CH340_with_Lora_module\CH340 with Lora module.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=7110.517mil|Location2.X=7121.767mil|Location1.Y=4833.224mil|Location2.Y=4844.474mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\altium\project\CH340_with_Lora_module\CH340 with Lora module.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=7110.517mil|Location2.X=7121.767mil|Location1.Y=4833.224mil|Location2.Y=4844.474mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.087mm &lt; 0.254mm) Between Pad C5-2(180.3mm,123.5mm) on Top Layer And Track (180.75mm,122.5mm)(180.75mm,122.8mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.087mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\altium\project\CH340_with_Lora_module\CH340 with Lora module.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=7039.651mil|Location2.X=7050.901mil|Location1.Y=4996.609mil|Location2.Y=5007.859mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\altium\project\CH340_with_Lora_module\CH340 with Lora module.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=7039.651mil|Location2.X=7050.901mil|Location1.Y=4996.609mil|Location2.Y=5007.859mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.087mm &lt; 0.254mm) Between Pad C6-1(179.4mm,127.65mm) on Top Layer And Track (178.95mm,126.65mm)(178.95mm,126.95mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.087mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\altium\project\CH340_with_Lora_module\CH340 with Lora module.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=7075.084mil|Location2.X=7086.334mil|Location1.Y=4996.609mil|Location2.Y=5007.859mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\altium\project\CH340_with_Lora_module\CH340 with Lora module.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=7075.084mil|Location2.X=7086.334mil|Location1.Y=4996.609mil|Location2.Y=5007.859mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.087mm &lt; 0.254mm) Between Pad C6-1(179.4mm,127.65mm) on Top Layer And Track (179.85mm,126.65mm)(179.85mm,126.95mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.087mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\altium\project\CH340_with_Lora_module\CH340 with Lora module.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=7039.651mil|Location2.X=7050.901mil|Location1.Y=4976.393mil|Location2.Y=4987.643mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\altium\project\CH340_with_Lora_module\CH340 with Lora module.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=7039.651mil|Location2.X=7050.901mil|Location1.Y=4976.393mil|Location2.Y=4987.643mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.087mm &lt; 0.254mm) Between Pad C6-2(179.4mm,125.95mm) on Top Layer And Track (178.95mm,126.65mm)(178.95mm,126.95mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.087mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\altium\project\CH340_with_Lora_module\CH340 with Lora module.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=7075.084mil|Location2.X=7086.334mil|Location1.Y=4976.393mil|Location2.Y=4987.643mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\altium\project\CH340_with_Lora_module\CH340 with Lora module.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=7075.084mil|Location2.X=7086.334mil|Location1.Y=4976.393mil|Location2.Y=4987.643mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.087mm &lt; 0.254mm) Between Pad C6-2(179.4mm,125.95mm) on Top Layer And Track (179.85mm,126.65mm)(179.85mm,126.95mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.087mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\altium\project\CH340_with_Lora_module\CH340 with Lora module.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6364.35mil|Location2.X=6377.318mil|Location1.Y=4454.797mil|Location2.Y=4466.047mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\altium\project\CH340_with_Lora_module\CH340 with Lora module.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6364.35mil|Location2.X=6377.318mil|Location1.Y=4454.797mil|Location2.Y=4466.047mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.235mm &lt; 0.254mm) Between Pad D3-1(162.6mm,114.1mm) on Top Layer And Track (161.7mm,112.1mm)(161.7mm,113.1mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.235mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\altium\project\CH340_with_Lora_module\CH340 with Lora module.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6364.35mil|Location2.X=6377.273mil|Location1.Y=4400.095mil|Location2.Y=4411.345mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\altium\project\CH340_with_Lora_module\CH340 with Lora module.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6364.35mil|Location2.X=6377.273mil|Location1.Y=4400.095mil|Location2.Y=4411.345mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.235mm &lt; 0.254mm) Between Pad D3-2(162.6mm,111.1mm) on Top Layer And Track (161.7mm,112.1mm)(161.7mm,113.1mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.235mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\altium\project\CH340_with_Lora_module\CH340 with Lora module.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6427.55mil|Location2.X=6440.518mil|Location1.Y=4400.095mil|Location2.Y=4411.345mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\altium\project\CH340_with_Lora_module\CH340 with Lora module.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6427.55mil|Location2.X=6440.518mil|Location1.Y=4400.095mil|Location2.Y=4411.345mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.235mm &lt; 0.254mm) Between Pad D3-2(162.6mm,111.1mm) on Top Layer And Track (163.5mm,112.1mm)(163.5mm,113mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.235mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\altium\project\CH340_with_Lora_module\CH340 with Lora module.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6902.478mil|Location2.X=6916mil|Location1.Y=5203.137mil|Location2.Y=5214.387mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\altium\project\CH340_with_Lora_module\CH340 with Lora module.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6902.478mil|Location2.X=6916mil|Location1.Y=5203.137mil|Location2.Y=5214.387mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.216mm &lt; 0.254mm) Between Pad D4-1(175.9mm,131.8mm) on Top Layer And Track (175.4mm,132.5mm)(175.4mm,132.7mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.216mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\altium\project\CH340_with_Lora_module\CH340 with Lora module.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6919.572mil|Location2.X=6930.822mil|Location1.Y=5203.43mil|Location2.Y=5214.68mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\altium\project\CH340_with_Lora_module\CH340 with Lora module.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6919.572mil|Location2.X=6930.822mil|Location1.Y=5203.43mil|Location2.Y=5214.68mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.22mm &lt; 0.254mm) Between Pad D4-1(175.9mm,131.8mm) on Top Layer And Track (175.76mm,132.71mm)(175.9mm,132.47mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.22mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\altium\project\CH340_with_Lora_module\CH340 with Lora module.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6919.572mil|Location2.X=6930.822mil|Location1.Y=5203.43mil|Location2.Y=5214.68mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\altium\project\CH340_with_Lora_module\CH340 with Lora module.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6919.572mil|Location2.X=6930.822mil|Location1.Y=5203.43mil|Location2.Y=5214.68mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.22mm &lt; 0.254mm) Between Pad D4-1(175.9mm,131.8mm) on Top Layer And Track (175.9mm,132.47mm)(176.05mm,132.71mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.22mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\altium\project\CH340_with_Lora_module\CH340 with Lora module.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6936.666mil|Location2.X=6950.22mil|Location1.Y=5203.137mil|Location2.Y=5214.387mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\altium\project\CH340_with_Lora_module\CH340 with Lora module.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6936.666mil|Location2.X=6950.22mil|Location1.Y=5203.137mil|Location2.Y=5214.387mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.216mm &lt; 0.254mm) Between Pad D4-1(175.9mm,131.8mm) on Top Layer And Track (176.4mm,132.5mm)(176.4mm,132.7mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.216mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\altium\project\CH340_with_Lora_module\CH340 with Lora module.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6902.478mil|Location2.X=6916.032mil|Location1.Y=5226.557mil|Location2.Y=5237.807mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\altium\project\CH340_with_Lora_module\CH340 with Lora module.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6902.478mil|Location2.X=6916.032mil|Location1.Y=5226.557mil|Location2.Y=5237.807mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.216mm &lt; 0.254mm) Between Pad D4-2(175.9mm,133.4mm) on Top Layer And Track (175.4mm,132.5mm)(175.4mm,132.7mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.216mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\altium\project\CH340_with_Lora_module\CH340 with Lora module.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6914.06mil|Location2.X=6925.31mil|Location1.Y=5225.871mil|Location2.Y=5237.121mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\altium\project\CH340_with_Lora_module\CH340 with Lora module.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6914.06mil|Location2.X=6925.31mil|Location1.Y=5225.871mil|Location2.Y=5237.121mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.24mm &lt; 0.254mm) Between Pad D4-2(175.9mm,133.4mm) on Top Layer And Track (175.76mm,132.71mm)(175.9mm,132.47mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.24mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\altium\project\CH340_with_Lora_module\CH340 with Lora module.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6914.06mil|Location2.X=6925.31mil|Location1.Y=5225.871mil|Location2.Y=5237.121mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\altium\project\CH340_with_Lora_module\CH340 with Lora module.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6914.06mil|Location2.X=6925.31mil|Location1.Y=5225.871mil|Location2.Y=5237.121mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.24mm &lt; 0.254mm) Between Pad D4-2(175.9mm,133.4mm) on Top Layer And Track (175.76mm,132.71mm)(176.05mm,132.71mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.24mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\altium\project\CH340_with_Lora_module\CH340 with Lora module.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6925.477mil|Location2.X=6936.727mil|Location1.Y=5225.871mil|Location2.Y=5237.121mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\altium\project\CH340_with_Lora_module\CH340 with Lora module.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6925.477mil|Location2.X=6936.727mil|Location1.Y=5225.871mil|Location2.Y=5237.121mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.24mm &lt; 0.254mm) Between Pad D4-2(175.9mm,133.4mm) on Top Layer And Track (175.9mm,132.47mm)(176.05mm,132.71mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.24mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\altium\project\CH340_with_Lora_module\CH340 with Lora module.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6936.666mil|Location2.X=6950.188mil|Location1.Y=5226.557mil|Location2.Y=5237.807mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\altium\project\CH340_with_Lora_module\CH340 with Lora module.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6936.666mil|Location2.X=6950.188mil|Location1.Y=5226.557mil|Location2.Y=5237.807mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.216mm &lt; 0.254mm) Between Pad D4-2(175.9mm,133.4mm) on Top Layer And Track (176.4mm,132.5mm)(176.4mm,132.7mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.216mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\altium\project\CH340_with_Lora_module\CH340 with Lora module.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6654.446mil|Location2.X=6668mil|Location1.Y=5242.305mil|Location2.Y=5253.555mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\altium\project\CH340_with_Lora_module\CH340 with Lora module.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6654.446mil|Location2.X=6668mil|Location1.Y=5242.305mil|Location2.Y=5253.555mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.216mm &lt; 0.254mm) Between Pad D5-1(169.6mm,133.8mm) on Top Layer And Track (169.1mm,132.9mm)(169.1mm,133.1mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.216mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\altium\project\CH340_with_Lora_module\CH340 with Lora module.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6671.54mil|Location2.X=6682.79mil|Location1.Y=5242.013mil|Location2.Y=5253.263mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\altium\project\CH340_with_Lora_module\CH340 with Lora module.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6671.54mil|Location2.X=6682.79mil|Location1.Y=5242.013mil|Location2.Y=5253.263mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.22mm &lt; 0.254mm) Between Pad D5-1(169.6mm,133.8mm) on Top Layer And Track (169.45mm,132.89mm)(169.6mm,133.13mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.22mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\altium\project\CH340_with_Lora_module\CH340 with Lora module.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6671.54mil|Location2.X=6682.79mil|Location1.Y=5242.013mil|Location2.Y=5253.263mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\altium\project\CH340_with_Lora_module\CH340 with Lora module.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6671.54mil|Location2.X=6682.79mil|Location1.Y=5242.013mil|Location2.Y=5253.263mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.22mm &lt; 0.254mm) Between Pad D5-1(169.6mm,133.8mm) on Top Layer And Track (169.6mm,133.13mm)(169.74mm,132.89mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.22mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\altium\project\CH340_with_Lora_module\CH340 with Lora module.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6688.634mil|Location2.X=6702.157mil|Location1.Y=5242.305mil|Location2.Y=5253.555mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\altium\project\CH340_with_Lora_module\CH340 with Lora module.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6688.634mil|Location2.X=6702.157mil|Location1.Y=5242.305mil|Location2.Y=5253.555mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.216mm &lt; 0.254mm) Between Pad D5-1(169.6mm,133.8mm) on Top Layer And Track (170.1mm,132.9mm)(170.1mm,133.1mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.216mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\altium\project\CH340_with_Lora_module\CH340 with Lora module.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6671.725mil|Location2.X=6682.975mil|Location1.Y=5180.663mil|Location2.Y=5191.913mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\altium\project\CH340_with_Lora_module\CH340 with Lora module.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6671.725mil|Location2.X=6682.975mil|Location1.Y=5180.663mil|Location2.Y=5191.913mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.137mm &lt; 0.254mm) Between Pad D5-2(169.6mm,132.2mm) on Top Layer And Text "+" (169.3mm,131.6mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.137mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\altium\project\CH340_with_Lora_module\CH340 with Lora module.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6654.446mil|Location2.X=6667.969mil|Location1.Y=5218.885mil|Location2.Y=5230.135mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\altium\project\CH340_with_Lora_module\CH340 with Lora module.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6654.446mil|Location2.X=6667.969mil|Location1.Y=5218.885mil|Location2.Y=5230.135mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.216mm &lt; 0.254mm) Between Pad D5-2(169.6mm,132.2mm) on Top Layer And Track (169.1mm,132.9mm)(169.1mm,133.1mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.216mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\altium\project\CH340_with_Lora_module\CH340 with Lora module.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6665.635mil|Location2.X=6676.885mil|Location1.Y=5219.572mil|Location2.Y=5230.822mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\altium\project\CH340_with_Lora_module\CH340 with Lora module.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6665.635mil|Location2.X=6676.885mil|Location1.Y=5219.572mil|Location2.Y=5230.822mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.24mm &lt; 0.254mm) Between Pad D5-2(169.6mm,132.2mm) on Top Layer And Track (169.45mm,132.89mm)(169.6mm,133.13mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.24mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\altium\project\CH340_with_Lora_module\CH340 with Lora module.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6665.635mil|Location2.X=6676.885mil|Location1.Y=5219.572mil|Location2.Y=5230.822mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\altium\project\CH340_with_Lora_module\CH340 with Lora module.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6665.635mil|Location2.X=6676.885mil|Location1.Y=5219.572mil|Location2.Y=5230.822mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.24mm &lt; 0.254mm) Between Pad D5-2(169.6mm,132.2mm) on Top Layer And Track (169.45mm,132.89mm)(169.74mm,132.89mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.24mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\altium\project\CH340_with_Lora_module\CH340 with Lora module.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6677.052mil|Location2.X=6688.302mil|Location1.Y=5219.572mil|Location2.Y=5230.822mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\altium\project\CH340_with_Lora_module\CH340 with Lora module.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6677.052mil|Location2.X=6688.302mil|Location1.Y=5219.572mil|Location2.Y=5230.822mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.24mm &lt; 0.254mm) Between Pad D5-2(169.6mm,132.2mm) on Top Layer And Track (169.6mm,133.13mm)(169.74mm,132.89mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.24mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\altium\project\CH340_with_Lora_module\CH340 with Lora module.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6688.634mil|Location2.X=6702.188mil|Location1.Y=5218.885mil|Location2.Y=5230.135mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\altium\project\CH340_with_Lora_module\CH340 with Lora module.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6688.634mil|Location2.X=6702.188mil|Location1.Y=5218.885mil|Location2.Y=5230.135mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.216mm &lt; 0.254mm) Between Pad D5-2(169.6mm,132.2mm) on Top Layer And Track (170.1mm,132.9mm)(170.1mm,133.1mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.216mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\altium\project\CH340_with_Lora_module\CH340 with Lora module.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=7012.092mil|Location2.X=7023.342mil|Location1.Y=5207.003mil|Location2.Y=5218.253mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\altium\project\CH340_with_Lora_module\CH340 with Lora module.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=7012.092mil|Location2.X=7023.342mil|Location1.Y=5207.003mil|Location2.Y=5218.253mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.252mm &lt; 0.254mm) Between Pad R1-1(178.7mm,131.88mm) on Top Layer And Track (178.25mm,132.59mm)(178.25mm,132.81mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.252mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\altium\project\CH340_with_Lora_module\CH340 with Lora module.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=7047.525mil|Location2.X=7058.775mil|Location1.Y=5207.003mil|Location2.Y=5218.253mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\altium\project\CH340_with_Lora_module\CH340 with Lora module.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=7047.525mil|Location2.X=7058.775mil|Location1.Y=5207.003mil|Location2.Y=5218.253mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.252mm &lt; 0.254mm) Between Pad R1-1(178.7mm,131.88mm) on Top Layer And Track (179.15mm,132.59mm)(179.15mm,132.81mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.252mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\altium\project\CH340_with_Lora_module\CH340 with Lora module.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=7012.092mil|Location2.X=7023.342mil|Location1.Y=5230.566mil|Location2.Y=5241.816mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\altium\project\CH340_with_Lora_module\CH340 with Lora module.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=7012.092mil|Location2.X=7023.342mil|Location1.Y=5230.566mil|Location2.Y=5241.816mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.252mm &lt; 0.254mm) Between Pad R1-2(178.7mm,133.52mm) on Top Layer And Track (178.25mm,132.59mm)(178.25mm,132.81mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.252mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\altium\project\CH340_with_Lora_module\CH340 with Lora module.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=7047.525mil|Location2.X=7058.775mil|Location1.Y=5230.566mil|Location2.Y=5241.816mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\altium\project\CH340_with_Lora_module\CH340 with Lora module.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=7047.525mil|Location2.X=7058.775mil|Location1.Y=5230.566mil|Location2.Y=5241.816mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.252mm &lt; 0.254mm) Between Pad R1-2(178.7mm,133.52mm) on Top Layer And Track (179.15mm,132.59mm)(179.15mm,132.81mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.252mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\altium\project\CH340_with_Lora_module\CH340 with Lora module.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6539.651mil|Location2.X=6550.901mil|Location1.Y=5218.814mil|Location2.Y=5230.064mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\altium\project\CH340_with_Lora_module\CH340 with Lora module.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6539.651mil|Location2.X=6550.901mil|Location1.Y=5218.814mil|Location2.Y=5230.064mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.252mm &lt; 0.254mm) Between Pad R2-1(166.7mm,132.18mm) on Top Layer And Track (166.25mm,132.89mm)(166.25mm,133.11mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.252mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\altium\project\CH340_with_Lora_module\CH340 with Lora module.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6575.084mil|Location2.X=6586.334mil|Location1.Y=5218.814mil|Location2.Y=5230.064mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\altium\project\CH340_with_Lora_module\CH340 with Lora module.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6575.084mil|Location2.X=6586.334mil|Location1.Y=5218.814mil|Location2.Y=5230.064mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.252mm &lt; 0.254mm) Between Pad R2-1(166.7mm,132.18mm) on Top Layer And Track (167.15mm,132.89mm)(167.15mm,133.11mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.252mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\altium\project\CH340_with_Lora_module\CH340 with Lora module.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6539.651mil|Location2.X=6550.901mil|Location1.Y=5242.377mil|Location2.Y=5253.627mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\altium\project\CH340_with_Lora_module\CH340 with Lora module.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6539.651mil|Location2.X=6550.901mil|Location1.Y=5242.377mil|Location2.Y=5253.627mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.252mm &lt; 0.254mm) Between Pad R2-2(166.7mm,133.82mm) on Top Layer And Track (166.25mm,132.89mm)(166.25mm,133.11mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.252mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\altium\project\CH340_with_Lora_module\CH340 with Lora module.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6575.084mil|Location2.X=6586.334mil|Location1.Y=5242.377mil|Location2.Y=5253.627mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\altium\project\CH340_with_Lora_module\CH340 with Lora module.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6575.084mil|Location2.X=6586.334mil|Location1.Y=5242.377mil|Location2.Y=5253.627mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.252mm &lt; 0.254mm) Between Pad R2-2(166.7mm,133.82mm) on Top Layer And Track (167.15mm,132.89mm)(167.15mm,133.11mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.252mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\altium\project\CH340_with_Lora_module\CH340 with Lora module.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6541.59mil|Location2.X=6552.84mil|Location1.Y=4544.601mil|Location2.Y=4555.851mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\altium\project\CH340_with_Lora_module\CH340 with Lora module.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6541.59mil|Location2.X=6552.84mil|Location1.Y=4544.601mil|Location2.Y=4555.851mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.252mm &lt; 0.254mm) Between Pad R3-1(166.82mm,116.026mm) on Top Layer And Track (165.89mm,115.576mm)(166.11mm,115.576mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.252mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\altium\project\CH340_with_Lora_module\CH340 with Lora module.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6541.59mil|Location2.X=6552.84mil|Location1.Y=4580.034mil|Location2.Y=4591.284mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\altium\project\CH340_with_Lora_module\CH340 with Lora module.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6541.59mil|Location2.X=6552.84mil|Location1.Y=4580.034mil|Location2.Y=4591.284mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.252mm &lt; 0.254mm) Between Pad R3-1(166.82mm,116.026mm) on Top Layer And Track (165.89mm,116.476mm)(166.11mm,116.476mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.252mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\altium\project\CH340_with_Lora_module\CH340 with Lora module.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6518.027mil|Location2.X=6529.277mil|Location1.Y=4544.601mil|Location2.Y=4555.851mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\altium\project\CH340_with_Lora_module\CH340 with Lora module.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6518.027mil|Location2.X=6529.277mil|Location1.Y=4544.601mil|Location2.Y=4555.851mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.252mm &lt; 0.254mm) Between Pad R3-2(165.18mm,116.026mm) on Top Layer And Track (165.89mm,115.576mm)(166.11mm,115.576mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.252mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\altium\project\CH340_with_Lora_module\CH340 with Lora module.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6518.027mil|Location2.X=6529.277mil|Location1.Y=4580.034mil|Location2.Y=4591.284mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\altium\project\CH340_with_Lora_module\CH340 with Lora module.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6518.027mil|Location2.X=6529.277mil|Location1.Y=4580.034mil|Location2.Y=4591.284mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.252mm &lt; 0.254mm) Between Pad R3-2(165.18mm,116.026mm) on Top Layer And Track (165.89mm,116.476mm)(166.11mm,116.476mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.252mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\altium\project\CH340_with_Lora_module\CH340 with Lora module.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6756.186mil|Location2.X=6767.436mil|Location1.Y=5238.44mil|Location2.Y=5249.69mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\altium\project\CH340_with_Lora_module\CH340 with Lora module.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6756.186mil|Location2.X=6767.436mil|Location1.Y=5238.44mil|Location2.Y=5249.69mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.252mm &lt; 0.254mm) Between Pad R4-1(172.2mm,133.72mm) on Top Layer And Track (171.75mm,132.79mm)(171.75mm,133.01mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.252mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\altium\project\CH340_with_Lora_module\CH340 with Lora module.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6791.619mil|Location2.X=6802.869mil|Location1.Y=5238.44mil|Location2.Y=5249.69mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\altium\project\CH340_with_Lora_module\CH340 with Lora module.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6791.619mil|Location2.X=6802.869mil|Location1.Y=5238.44mil|Location2.Y=5249.69mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.252mm &lt; 0.254mm) Between Pad R4-1(172.2mm,133.72mm) on Top Layer And Track (172.65mm,132.79mm)(172.65mm,133.01mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.252mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\altium\project\CH340_with_Lora_module\CH340 with Lora module.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6756.186mil|Location2.X=6767.436mil|Location1.Y=5214.877mil|Location2.Y=5226.127mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\altium\project\CH340_with_Lora_module\CH340 with Lora module.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6756.186mil|Location2.X=6767.436mil|Location1.Y=5214.877mil|Location2.Y=5226.127mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.252mm &lt; 0.254mm) Between Pad R4-2(172.2mm,132.08mm) on Top Layer And Track (171.75mm,132.79mm)(171.75mm,133.01mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.252mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\altium\project\CH340_with_Lora_module\CH340 with Lora module.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6791.619mil|Location2.X=6802.869mil|Location1.Y=5214.877mil|Location2.Y=5226.127mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\altium\project\CH340_with_Lora_module\CH340 with Lora module.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6791.619mil|Location2.X=6802.869mil|Location1.Y=5214.877mil|Location2.Y=5226.127mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.252mm &lt; 0.254mm) Between Pad R4-2(172.2mm,132.08mm) on Top Layer And Track (172.65mm,132.79mm)(172.65mm,133.01mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.252mm]</acronym></a><br></td>
+</tr>
+</table></a><hr color="#EEEEEE"><a href="#top" style="font-size: 0.9em">Back to top</a><br><br><a name="IDEXEXZQT52U45BE3PBWWSYB5F3OHJOYCDHWKKTFOQXIDWMG4GVULM"><table>
+<tr>
+<th style="text-align : left" colspan="1" class="rule">Silk to Silk (Clearance=0.254mm) (All),(All)</th>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\altium\project\CH340_with_Lora_module\CH340 with Lora module.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6973.741mil|Location2.X=6984.991mil|Location1.Y=4883.69mil|Location2.Y=4895.638mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\altium\project\CH340_with_Lora_module\CH340 with Lora module.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6973.741mil|Location2.X=6984.991mil|Location1.Y=4883.69mil|Location2.Y=4895.638mil|Absolute=True">Silk To Silk Clearance Constraint: (0.149mm &lt; 0.254mm) Between Text "C1" (175.082mm,124.308mm) on Top Overlay And Text "C5" (178.962mm,121.53mm) on Top Overlay Silk Text to Silk Clearance [0.149mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\altium\project\CH340_with_Lora_module\CH340 with Lora module.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6959.144mil|Location2.X=6966.811mil|Location1.Y=4950.147mil|Location2.Y=4957.814mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\altium\project\CH340_with_Lora_module\CH340 with Lora module.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6959.144mil|Location2.X=6966.811mil|Location1.Y=4950.147mil|Location2.Y=4957.814mil|Absolute=True">Silk To Silk Clearance Constraint: (Collision &lt; 0.254mm) Between Text "C1" (175.082mm,124.308mm) on Top Overlay And Text "C6" (178.462mm,125.83mm) on Top Overlay Silk Text to Silk Clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\altium\project\CH340_with_Lora_module\CH340 with Lora module.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6726.019mil|Location2.X=6733.685mil|Location1.Y=4547.965mil|Location2.Y=4555.631mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\altium\project\CH340_with_Lora_module\CH340 with Lora module.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6726.019mil|Location2.X=6733.685mil|Location1.Y=4547.965mil|Location2.Y=4555.631mil|Absolute=True">Silk To Silk Clearance Constraint: (Collision &lt; 0.254mm) Between Text "C2" (172.462mm,113.33mm) on Top Overlay And Text "U1" (170.766mm,116.937mm) on Top Overlay Silk Text to Silk Clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\altium\project\CH340_with_Lora_module\CH340 with Lora module.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=7270.895mil|Location2.X=7282.145mil|Location1.Y=4602.931mil|Location2.Y=4614.181mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\altium\project\CH340_with_Lora_module\CH340 with Lora module.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=7270.895mil|Location2.X=7282.145mil|Location1.Y=4602.931mil|Location2.Y=4614.181mil|Absolute=True">Silk To Silk Clearance Constraint: (0.123mm &lt; 0.254mm) Between Text "D1" (184.809mm,119.276mm) on Top Overlay And Text "D2" (184.838mm,116.87mm) on Top Overlay Silk Text to Silk Clearance [0.123mm]</acronym></a><br></td>
+</tr>
+</table></a><hr color="#EEEEEE"><a href="#top" style="font-size: 0.9em">Back to top</a><br><br></body>
+</html>

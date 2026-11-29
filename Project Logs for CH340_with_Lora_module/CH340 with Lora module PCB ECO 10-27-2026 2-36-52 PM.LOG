@@ -1,0 +1,6 @@
+Change Physical Footprint: Designator= Old Footprint=Lora1278_AS32 New Footprint=Lora1278_AS32
+Change Physical Footprint: Designator=C3 Old Footprint=CAPC1608X90 New Footprint=CAPC1608X90
+Change Physical Footprint: Designator=D1 Old Footprint=DIO_LL4148 New Footprint=DIO_LL4148
+Change Physical Footprint: Designator=D2 Old Footprint=DIO_LL4148 New Footprint=DIO_LL4148
+Change Physical Footprint: Designator=D5 Old Footprint=WL-SMCW_0603 New Footprint=WL-SMCW_0603
+Change Physical Footprint: Designator=J1 Old Footprint=Jump_1x6_pin New Footprint=Jump_1x6_pin

@@ -1,0 +1,4 @@
+(fp_lib_table
+	(version 7)
+	(lib (name "PcbLib") (type "Altium Designer") (uri "${KIPRJMOD}/PcbLib.PcbLib") (options "") (descr ""))
+)
